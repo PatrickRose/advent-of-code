@@ -10,7 +10,7 @@
     }
   ],
   "require": {
-    "symfony/console": "4.0.x-dev"
+    "symfony/console": "8.2.0"
   },
   "autoload": {
     "psr-4": {

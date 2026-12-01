@@ -16,3 +16,11 @@ updates:
     directory: "/rust"
     schedule:
       interval: "weekly"
+
+  - package-ecosystem: "composer"
+    directories:
+      - "/php/2016"
+      - "/php/2017"
+      - "/php/2018"
+    schedule:
+      interval: "weekly"

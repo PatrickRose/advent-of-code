@@ -7,7 +7,7 @@
         "js-priority-queue": "^0.1.5",
         "ts-md5": "^2.0.1",
         "typescript": "5.9.3",
-        "z3-solver": "^4.15.4"
+        "z3-solver": "^5.4.1"
     },
     "devDependencies": {
         "@types/command-line-args": "^5.2.3",

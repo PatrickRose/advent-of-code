@@ -29,5 +29,8 @@
         "watch": "tsc --watch",
         "get-input": "ts-node src/downloadInput.ts",
         "scaffold": "ts-node src/generateYear.ts"
+    },
+    "allowScripts": {
+        "fsevents@2.3.2": true
     }
 }

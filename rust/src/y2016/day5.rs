@@ -1,5 +1,4 @@
-use crypto::md5::Md5;
-use crypto::digest::Digest;
+use md5::{Digest, Md5};
 
 const PUZZLE_INPUT: &'static str ="uqwqemis";
 
@@ -18,11 +17,10 @@ pub fn get_password(input: &str) -> String {
 
     let key = input.as_bytes();
     while answer.len() < 8 {
-        hasher.input(key);
-        hasher.input(i.to_string().as_bytes());
+        hasher.update(key);
+        hasher.update(i.to_string().as_bytes());
 
-        let mut output = [0; 16]; // An MD5 is 16 bytes
-        hasher.result(&mut output);
+        let output = hasher.finalize_reset();
 
         let first_five = output[0] as i32 + output[1] as i32 + (output[2] >> 4) as i32;
         if first_five == 0 {
@@ -47,7 +45,6 @@ pub fn get_password(input: &str) -> String {
             }
         }
         i += 1;
-        hasher.reset();
     }
 
     return answer;
@@ -68,11 +65,10 @@ pub fn get_hard_password(input: &str) -> String {
 
     let key = input.as_bytes();
     while found_chars < 8 {
-        hasher.input(key);
-        hasher.input(i.to_string().as_bytes());
+        hasher.update(key);
+        hasher.update(i.to_string().as_bytes());
 
-        let mut output = [0; 16]; // An MD5 is 16 bytes
-        hasher.result(&mut output);
+        let output = hasher.finalize_reset();
 
         let first_five = output[0] as i32 + output[1] as i32 + (output[2] >> 4) as i32;
         if first_five == 0 {
@@ -149,7 +145,6 @@ pub fn get_hard_password(input: &str) -> String {
             }
         }
         i += 1;
-        hasher.reset();
     }
 
     return format!("{}{}{}{}{}{}{}{}", answer0, answer1, answer2, answer3, answer4, answer5, answer6, answer7);

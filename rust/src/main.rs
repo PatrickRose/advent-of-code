@@ -1,7 +1,7 @@
 extern crate getopts;
 #[macro_use]
 extern crate lazy_static;
-extern crate crypto;
+extern crate md5;
 extern crate regex;
 
 use getopts::Options;

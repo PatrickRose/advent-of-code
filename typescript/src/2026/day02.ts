@@ -1,6 +1,6 @@
 import getInput from "./util/getInput";
 import {accumulator, mappedAccumulator} from "../util/accumulator";
-import {run} from "node:test";
+import {Color, colors, isColor} from "./util/colors";
 
 const testInputs = {
     16: "obbvb",
@@ -12,15 +12,6 @@ const testInputs = {
 }
 
 const input = getInput(testInputs, 2);
-
-const colors = ['r','o','y','g','b','v'] as const;
-
-type Color = typeof colors[number];
-
-function isColor(input: unknown): input is Color {
-    return typeof input ==='string'
-        && colors.includes(input as Color);
-}
 
 const program = input.split('').filter(isColor);
 

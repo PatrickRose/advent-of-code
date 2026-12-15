@@ -8,7 +8,7 @@
         "ts-md5": "^2.0.1",
         "tsx": "^4.23.15",
         "typescript": "7.0.2",
-        "z3-solver": "^5.4.1"
+        "z3-solver": "^5.5.0"
     },
     "devDependencies": {
         "@types/command-line-args": "^5.2.3",

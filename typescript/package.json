@@ -17,7 +17,7 @@
         "@types/node-fetch": "^2.6.13",
         "command-line-args": "^6.0.2",
         "dotenv": "^18.0.10",
-        "nodemon": "^3.1.14",
+        "nodemon": "^3.1.15",
         "tslib": "^2.9.1"
     },
     "homepage": "https://github.com/PatrickRose/advent-of-code",
